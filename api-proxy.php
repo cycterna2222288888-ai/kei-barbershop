@@ -8,9 +8,9 @@ if (isset($_GET['send_review'])) {
     $input = json_decode(file_get_contents("php://input"), true);
     $message = $input["msg"] ?? "";
 
-    // Твой токен + чат ID
-    $token = "8472595146:AAHGLAuQ9r1Kbzg-jXYjZ9NXV3qDahQbWRI";
-    $chat_id = "1777987653";
+    // Твой токен + чат ID (задай через переменные окружения на сервере)
+    $token = getenv('TG_BOT_TOKEN') ?: 'YOUR_BOT_TOKEN';
+    $chat_id = getenv('TG_CHAT_ID') ?: 'YOUR_CHAT_ID';
 
     $url = "https://api.telegram.org/bot$token/sendMessage";
 
@@ -21,8 +21,8 @@ if (isset($_GET['send_review'])) {
 }
 
 
-// ТВОЙ API-КЛЮЧ (partner token)
-$partner_token = "t6zw4xbfj857djs9p5cb"; // <-- можешь заменить если нужно
+// ТВОЙ API-КЛЮЧ (partner token) — задай через переменную окружения на сервере
+$partner_token = getenv('YCLIENTS_TOKEN') ?: 'YOUR_YCLIENTS_TOKEN';
 
 // ID филиала
 $branch_id = 792033;
